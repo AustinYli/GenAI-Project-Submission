@@ -1,4 +1,27 @@
-# MultiHop-RAG replication + two retrieval ideas
+# Learning to Split Multi-Hop Questions for RAG
+**Retrieval-Rewarded Decomposition with Per-Sub-Query Reranking**
+
+Yuxuan (Austin) Li, in collaboration with Jiajie Cheng and Huaixuan Li, PhD students in the
+Department of Physics at Carnegie Mellon University.
+CMU 10-423 Generative AI course project, December 2026.
+
+**Final report:** [Final_Report.pdf](Final_Report.pdf)
+
+## Results (MultiHop-RAG, K = 10 chunks)
+
+complete@10 is the share of questions whose 10-chunk context contains every gold evidence fact.
+
+| System | Hits@4 | Hits@10 | MRR@10 | complete@10 | Retrieval time (s/question) |
+|---|---:|---:|---:|---:|---:|
+| Published: LLM decomposition + pooled reranking (Ammann et al., 2025) | 0.763 | 0.872 | 0.635 | – | 18.9 |
+| BGE dense retrieval (our reproduction) | 0.523 | 0.678 | 0.434 | 7.9% | 0.007 |
+| Rule split + capped round-robin, no reranker | 0.761 | 0.853 | 0.614 | 29.9% | < 0.01 |
+| Final: GRPO-trained splitter + per-sub-query DPO reranker | 0.950 | 0.963 | 0.850 | 50.6% | 4.2 |
+
+Our rows: 2,251 out-of-fold questions on an RTX 4070 Laptop GPU (8 GB). The published row is copied
+from the paper (A100 GPU). See the report for confidence intervals, ablations and the reader study.
+
+## Code guide
 
 Everything runs from this folder. GPU strongly recommended (written for an RTX 4070, 12 GB).
 
